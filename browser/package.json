@@ -1,0 +1,22 @@
+{
+  "name": "nmr-go-browser",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "saxes": "6.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc && tsc -p tsconfig.worker.json",
+    "verify:artifact": "node scripts/verify-artifact.mjs",
+    "test": "node --test tests/io.test.mjs tests/state.test.ts"
+  }
+}

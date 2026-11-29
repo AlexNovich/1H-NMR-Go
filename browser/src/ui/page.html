@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="<!-- CSP -->">
+<meta name="nmr-build" content="<!-- BUILD -->">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23112522'/%3E%3Cpath d='M4 22h4.5l2.2-7 2 7h2.4l2.4-13 2.4 13h2l1.6-4.5L25 22h3' fill='none' stroke='%23f4c394' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>1H-NMR-Go</title>
+<style><!-- STYLE --></style>
+</head>
+<body>
+<div id="app">
+  <header class="brand">
+    <div class="brand-id">
+      <span class="mark" aria-hidden="true">¹H</span>
+      <h1>NMR-Go</h1>
+      <span class="edition">Browser Edition</span>
+    </div>
+    <button id="help" type="button" title="Help and shortcuts">Help</button>
+  </header>
+  <nav class="toolbar" aria-label="Spectrum actions">
+    <div class="toolgroup">
+      <button id="openZip" type="button" title="Open Bruker ZIP archive">Open ZIP</button>
+      <button id="openFolder" type="button" title="Open Bruker experiment folder">Open folder</button>
+      <button id="demo" type="button" title="Open built-in demo spectrum">Demo</button>
+    </div>
+    <div class="toolgroup">
+      <button id="undo" type="button" title="Undo edit (Ctrl+Z)">Undo</button>
+      <button id="redo" type="button" title="Redo edit (Ctrl+Y)">Redo</button>
+      <button id="reset" type="button" title="Reset edits and view">Reset</button>
+    </div>
+    <div class="toolgroup">
+      <button id="full" type="button" title="Full view (F)">Full view</button>
+      <button id="previous" type="button" title="Previous view (Backspace)">Previous view</button>
+    </div>
+    <button id="preview" class="primary" type="button" title="Prepare vector A4 print or PDF">Print / PDF</button>
+  </nav>
+  <div class="workspace">
+    <main class="spectrum">
+      <div class="plot-header">
+        <div class="doc-title">
+          <h2 id="documentName">Demo ¹H NMR</h2>
+          <div class="doc-meta">
+            <span id="modeText"></span>
+            <span id="summaryText"></span>
+          </div>
+        </div>
+        <div class="plot-controls">
+          <div id="specialMode" class="special-mode" hidden></div>
+          <div class="tools segmented" role="group" aria-label="Plot modes">
+            <button type="button" data-tool="zoom" title="Zoom with a rectangle (Z)">Zoom</button>
+            <button type="button" data-tool="pan" title="Pan spectrum (P)">Pan</button>
+            <button type="button" data-tool="integrate" title="Draw integral range (I)">Integrate</button>
+            <button type="button" data-tool="pick" title="Pick peak or drag rectangle over maxima (K)">Pick peaks</button>
+          </div>
+        </div>
+      </div>
+      <div class="plot" id="plotBox">
+        <canvas id="plot" tabindex="0" aria-label="Spectrum. Use the View panel for exact bounds."></canvas>
+        <div id="dropOverlay" class="drop-overlay" hidden>
+          <div class="drop-card">
+            <strong>Drop Bruker ZIP or experiment folder</strong>
+            <span>Opens locally in your browser · nothing is uploaded</span>
+          </div>
+        </div>
+      </div>
+      <div class="readout">
+        <span id="cursor">ppm · intensity</span>
+        <span id="plotMessage">Drag to zoom · wheel scales Y · Ctrl+wheel zooms ppm · Ctrl+drag pans</span>
+      </div>
+    </main>
+    <aside class="inspector" aria-label="Spectrum inspector">
+      <nav id="tabs" aria-label="Inspector panels">
+        <button type="button" data-tab="integrals">Integrals</button>
+        <button type="button" data-tab="peaks">Peaks</button>
+        <button type="button" data-tab="process">Process</button>
+        <button type="button" data-tab="view">View</button>
+        <button type="button" data-tab="details">Details</button>
+      </nav>
+      <div id="panel"></div>
+    </aside>
+  </div>
+  <footer class="status">
+    <span class="status-left"><i class="dot" aria-hidden="true"></i><span id="status" role="status"></span></span>
+    <button id="cancelJob" type="button" hidden>Cancel</button>
+    <span id="build"></span>
+  </footer>
+</div>
+<input id="zip" type="file" accept=".zip,application/zip" hidden>
+<input id="folder" type="file" webkitdirectory multiple hidden>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="dialog-head"><h2 id="modalTitle"></h2><button type="button" id="dismiss" aria-label="Close dialog">Close</button></div>
+  <div id="modalBody"></div>
+</dialog>
+<section id="printSheet" aria-label="Printable spectrum">
+  <p>Open Print / PDF in NMR-Go to prepare a spectrum for printing.</p>
+</section>
+<template id="notices"><!-- NOTICES --></template>
+<script><!-- SCRIPT --></script>
+</body>
+</html>
